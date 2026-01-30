@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vm>
+  <name>vm2</name>
+  <arch>x86_64</arch>
+  <machine>pc</machine>
+  <cpu>qemu64</cpu>
+  <cores>1</cores>
+  <ram>512</ram>
+</vm>

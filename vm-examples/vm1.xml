@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vm>
+  <name>vm1abcdefghijklmnopqrstuvwxyz1234567890`~-_=+[{]}\|;:'",./?</name>
+  <arch>i386</arch>
+  <machine>microvm</machine>
+  <cpu>base</cpu>
+  <cores>1</cores>
+  <ram>256</ram>
+</vm>

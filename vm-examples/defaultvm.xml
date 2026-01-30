@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vm>
+  <name>defaultvm1</name>
+  <uuid>bdf4e54a-b86b-4fa0-bb6d-51abc0be2d78</uuid>
+  <arch>i386</arch>
+  <machine>pc</machine>
+  <accel>tcg</accel>
+  <cputype>base</cputype>
+  <numcpus>1</numcpus>
+  <numcores>1</numcores>
+  <ram>512</ram>
+  <storage>
+    <drive interface="floppy" media="nomediatype-floppy" index="0">D:\stuff\freedos-1.3\FD13BOOT.img</drive>
+    <drive interface="ide" media="cdrom" index="1">D:\stuff\freeDOS-1.3\FD13LIVE.iso</drive>
+  </storage>
+</vm>

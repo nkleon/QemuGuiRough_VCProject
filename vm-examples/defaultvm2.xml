@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vm>
+  <name>defaultvm2</name>
+  <uuid>bdf4e54a-b86b-4fa0-bb6d-51abc0be2d78</uuid>
+  <arch>i386</arch>
+  <machine>pc</machine>
+  <accel>tcg</accel>
+  <cputype>base</cputype>
+  <numcpus>1</numcpus>
+  <numcores>1</numcores>
+  <ram>512</ram>
+  <storage>
+    <scsicontroller>none</scsicontroller>
+    <drives>
+      <drive bootindex="none" drivetype="floppy">D:\stuff\qemu-gui-testing\FD13BOOT.img</drive>
+      <drive bootindex="0" drivetype="ide-cd">D:\stuff\qemu-gui-testing\FD13LIVE.iso</drive>
+    </drives>
+  </storage>
+  <display>
+    <backend>sdl</backend>
+    <device>ramfb</device>
+  </display>
+  <network>
+    <nic>
+      <backend>user</backend>
+      <device mac="66:E6:8A:D8:F6:BD">e1000e</device>
+    </nic>
+  </network>
+</vm>

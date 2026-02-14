@@ -11,7 +11,7 @@
 #include <wx/stdpaths.h>
 #include <wx/utils.h> // For wxExecute
 // #include <wx/msw/ole/uuid.h>
-#include "XmlReadWrite.h"
+// #include "XmlReadWrite.h"
 
 ///////////////////////////////////////////////////////////////////////////
 
@@ -55,7 +55,7 @@ WindowFrame::WindowFrame(wxWindow* parent, wxWindowID id, const wxString& title,
 	boxSizerBasicDetails = new wxBoxSizer(wxVERTICAL);
 
 	wxFlexGridSizer* flexGridSizerBasicDetails;
-	flexGridSizerBasicDetails = new wxFlexGridSizer(0, 2, 0, 50);
+	flexGridSizerBasicDetails = new wxFlexGridSizer(0, 2, 25, 50);
 	flexGridSizerBasicDetails->SetFlexibleDirection(wxBOTH);
 	flexGridSizerBasicDetails->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
 
@@ -93,7 +93,7 @@ WindowFrame::WindowFrame(wxWindow* parent, wxWindowID id, const wxString& title,
 	scrolledWindowBasicDetails->SetSizer(boxSizerBasicDetails);
 	scrolledWindowBasicDetails->Layout();
 	boxSizerBasicDetails->Fit(scrolledWindowBasicDetails);
-	notebook->AddPage(scrolledWindowBasicDetails, _("Basic details"), false);
+	notebook->AddPage(scrolledWindowBasicDetails, _("Basic details"), true);
 	scrolledWindowSystem = new wxScrolledWindow(notebook, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxHSCROLL | wxVSCROLL);
 	scrolledWindowSystem->SetScrollRate(5, 5);
 	wxBoxSizer* boxSizerSystem;
@@ -168,6 +168,33 @@ WindowFrame::WindowFrame(wxWindow* parent, wxWindowID id, const wxString& title,
 	wxBoxSizer* boxSizerStorage;
 	boxSizerStorage = new wxBoxSizer(wxVERTICAL);
 
+	wxBoxSizer* boxSizerScsiController;
+	boxSizerScsiController = new wxBoxSizer(wxVERTICAL);
+
+	staticTextScsiController = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("SCSI Controller"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextScsiController->Wrap(-1);
+	staticTextScsiController->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(), wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD, false, wxEmptyString));
+
+	boxSizerScsiController->Add(staticTextScsiController, 0, wxALL, 5);
+
+	wxFlexGridSizer* flexGridSizerScsiController;
+	flexGridSizerScsiController = new wxFlexGridSizer(0, 2, 0, 0);
+	flexGridSizerScsiController->SetFlexibleDirection(wxBOTH);
+	flexGridSizerScsiController->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
+
+	staticTextScsiControllerType = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Controller Type"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextScsiControllerType->Wrap(-1);
+	flexGridSizerScsiController->Add(staticTextScsiControllerType, 0, wxALL, 5);
+
+	textCtrlScsiControllerType = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
+	flexGridSizerScsiController->Add(textCtrlScsiControllerType, 0, wxALL, 5);
+
+
+	boxSizerScsiController->Add(flexGridSizerScsiController, 0, wxEXPAND, 5);
+
+
+	boxSizerStorage->Add(boxSizerScsiController, 0, wxEXPAND, 5);
+
 	wxBoxSizer* boxSizerFloppy;
 	boxSizerFloppy = new wxBoxSizer(wxVERTICAL);
 
@@ -178,31 +205,16 @@ WindowFrame::WindowFrame(wxWindow* parent, wxWindowID id, const wxString& title,
 	boxSizerFloppy->Add(staticTextFloppy, 0, wxALL, 5);
 
 	wxFlexGridSizer* flexGridSizerFloppy;
-	flexGridSizerFloppy = new wxFlexGridSizer(0, 3, 0, 0);
+	flexGridSizerFloppy = new wxFlexGridSizer(0, 2, 0, 0);
 	flexGridSizerFloppy->SetFlexibleDirection(wxBOTH);
 	flexGridSizerFloppy->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
 
-	staticTextFloppyA = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Floppy A:"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextFloppyA->Wrap(-1);
-	flexGridSizerFloppy->Add(staticTextFloppyA, 1, wxALL, 5);
+	staticTextFloppyPath = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Path"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextFloppyPath->Wrap(-1);
+	flexGridSizerFloppy->Add(staticTextFloppyPath, 0, wxALL, 5);
 
-	staticTextFloppyAPath = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Path"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextFloppyAPath->Wrap(-1);
-	flexGridSizerFloppy->Add(staticTextFloppyAPath, 0, wxALL, 5);
-
-	textCtrlFloppyAPath = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerFloppy->Add(textCtrlFloppyAPath, 0, wxALL, 5);
-
-	staticTextFloppyB = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Floppy B:"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextFloppyB->Wrap(-1);
-	flexGridSizerFloppy->Add(staticTextFloppyB, 0, wxALL, 5);
-
-	staticTextFloppyBPath = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Path"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextFloppyBPath->Wrap(-1);
-	flexGridSizerFloppy->Add(staticTextFloppyBPath, 0, wxALL, 5);
-
-	textCtrlFloppyBPath = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerFloppy->Add(textCtrlFloppyBPath, 0, wxALL, 5);
+	textCtrlFloppyPath = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
+	flexGridSizerFloppy->Add(textCtrlFloppyPath, 0, wxALL, 5);
 
 
 	boxSizerFloppy->Add(flexGridSizerFloppy, 0, wxEXPAND, 5);
@@ -220,84 +232,30 @@ WindowFrame::WindowFrame(wxWindow* parent, wxWindowID id, const wxString& title,
 	boxSizerHdd->Add(staticTextHdd, 0, wxALL, 5);
 
 	wxFlexGridSizer* flexGridSizerHdd;
-	flexGridSizerHdd = new wxFlexGridSizer(0, 7, 0, 0);
+	flexGridSizerHdd = new wxFlexGridSizer(0, 6, 0, 0);
 	flexGridSizerHdd->SetFlexibleDirection(wxBOTH);
 	flexGridSizerHdd->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
 
-	staticTextHddA = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("HDD A:"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextHddA->Wrap(-1);
-	flexGridSizerHdd->Add(staticTextHddA, 1, wxALL, 5);
+	staticTextHddBootIndex = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Boot index"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextHddBootIndex->Wrap(-1);
+	flexGridSizerHdd->Add(staticTextHddBootIndex, 0, wxALL, 5);
 
-	staticTextHddAIndex = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Index"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextHddAIndex->Wrap(-1);
-	flexGridSizerHdd->Add(staticTextHddAIndex, 0, wxALL, 5);
+	textCtrlHddBootIndex = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(25, -1), wxTE_READONLY | wxBORDER_NONE);
+	flexGridSizerHdd->Add(textCtrlHddBootIndex, 0, wxALL, 5);
 
-	textCtrlHddAIndex = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(25, -1), wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerHdd->Add(textCtrlHddAIndex, 0, wxALL, 5);
+	staticTextHddDriveType = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Drive type"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextHddDriveType->Wrap(-1);
+	flexGridSizerHdd->Add(staticTextHddDriveType, 0, wxALL, 5);
 
-	staticTextHddAInterface = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Interface"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextHddAInterface->Wrap(-1);
-	flexGridSizerHdd->Add(staticTextHddAInterface, 0, wxALL, 5);
+	textCtrlHddDriveType = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(60, -1), wxTE_READONLY | wxBORDER_NONE);
+	flexGridSizerHdd->Add(textCtrlHddDriveType, 0, wxALL, 5);
 
-	textCtrlHddAInterface = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(60, -1), wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerHdd->Add(textCtrlHddAInterface, 0, wxALL, 5);
+	staticTextHddPath = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Path"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextHddPath->Wrap(-1);
+	flexGridSizerHdd->Add(staticTextHddPath, 0, wxALL, 5);
 
-	staticTextHddAPath = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Path"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextHddAPath->Wrap(-1);
-	flexGridSizerHdd->Add(staticTextHddAPath, 0, wxALL, 5);
-
-	textCtrlHddAPath = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerHdd->Add(textCtrlHddAPath, 0, wxALL, 5);
-
-	staticTextHddB = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("HDD B:"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextHddB->Wrap(-1);
-	flexGridSizerHdd->Add(staticTextHddB, 0, wxALL, 5);
-
-	staticTextHddBIndex = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Index"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextHddBIndex->Wrap(-1);
-	flexGridSizerHdd->Add(staticTextHddBIndex, 0, wxALL, 5);
-
-	textCtrlHddBIndex = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(25, -1), wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerHdd->Add(textCtrlHddBIndex, 0, wxALL, 5);
-
-	staticTextHddBInterface = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Interface"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextHddBInterface->Wrap(-1);
-	flexGridSizerHdd->Add(staticTextHddBInterface, 0, wxALL, 5);
-
-	textCtrlHddBInterface = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(60, -1), wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerHdd->Add(textCtrlHddBInterface, 0, wxALL, 5);
-
-	staticTextBHddPath = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Path"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextBHddPath->Wrap(-1);
-	flexGridSizerHdd->Add(staticTextBHddPath, 0, wxALL, 5);
-
-	textCtrlHddBPath = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerHdd->Add(textCtrlHddBPath, 0, wxALL, 5);
-
-	staticTextHddC = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("HDD C:"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextHddC->Wrap(-1);
-	flexGridSizerHdd->Add(staticTextHddC, 0, wxALL, 5);
-
-	staticTextHddCIndex = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Index"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextHddCIndex->Wrap(-1);
-	flexGridSizerHdd->Add(staticTextHddCIndex, 0, wxALL, 5);
-
-	textCtrlHddCIndex = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(25, -1), wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerHdd->Add(textCtrlHddCIndex, 0, wxALL, 5);
-
-	staticTextHddCInterface = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Interface"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextHddCInterface->Wrap(-1);
-	flexGridSizerHdd->Add(staticTextHddCInterface, 0, wxALL, 5);
-
-	textCtrlHddCInterface = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(60, -1), wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerHdd->Add(textCtrlHddCInterface, 0, wxALL, 5);
-
-	staticTextHddCPath = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Path"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextHddCPath->Wrap(-1);
-	flexGridSizerHdd->Add(staticTextHddCPath, 0, wxALL, 5);
-
-	textCtrlHddCPath = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerHdd->Add(textCtrlHddCPath, 0, wxALL, 5);
+	textCtrlHddPath = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
+	flexGridSizerHdd->Add(textCtrlHddPath, 0, wxALL, 5);
 
 
 	boxSizerHdd->Add(flexGridSizerHdd, 0, wxEXPAND, 5);
@@ -315,59 +273,30 @@ WindowFrame::WindowFrame(wxWindow* parent, wxWindowID id, const wxString& title,
 	boxSizerCdrom->Add(staticTextCdrom, 0, wxALL, 5);
 
 	wxFlexGridSizer* flexGridSizerCdrom;
-	flexGridSizerCdrom = new wxFlexGridSizer(0, 7, 0, 0);
+	flexGridSizerCdrom = new wxFlexGridSizer(0, 6, 0, 0);
 	flexGridSizerCdrom->SetFlexibleDirection(wxBOTH);
 	flexGridSizerCdrom->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
 
-	staticTextCdromA = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("CD-ROM A:"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextCdromA->Wrap(-1);
-	flexGridSizerCdrom->Add(staticTextCdromA, 1, wxALL, 5);
+	staticTextCdromBootIndex = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Boot index"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextCdromBootIndex->Wrap(-1);
+	flexGridSizerCdrom->Add(staticTextCdromBootIndex, 0, wxALL, 5);
 
-	staticTextCdromAIndex = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Index"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextCdromAIndex->Wrap(-1);
-	flexGridSizerCdrom->Add(staticTextCdromAIndex, 0, wxALL, 5);
+	textCtrlCdromBootIndex = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(25, -1), wxTE_READONLY | wxBORDER_NONE);
+	flexGridSizerCdrom->Add(textCtrlCdromBootIndex, 0, wxALL, 5);
 
-	textCtrlCdromAIndex = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(25, -1), wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerCdrom->Add(textCtrlCdromAIndex, 0, wxALL, 5);
+	staticTextCdromDriveType = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Drive type"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextCdromDriveType->Wrap(-1);
+	flexGridSizerCdrom->Add(staticTextCdromDriveType, 0, wxALL, 5);
 
-	staticTextCdromAInterface = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Interface"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextCdromAInterface->Wrap(-1);
-	flexGridSizerCdrom->Add(staticTextCdromAInterface, 0, wxALL, 5);
+	textCtrlCdromDriveType = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(60, -1), wxTE_READONLY | wxBORDER_NONE);
+	flexGridSizerCdrom->Add(textCtrlCdromDriveType, 0, wxALL, 5);
 
-	textCtrlCdromAInterface = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(60, -1), wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerCdrom->Add(textCtrlCdromAInterface, 0, wxALL, 5);
+	staticTextCdromPath = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Path"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextCdromPath->Wrap(-1);
+	flexGridSizerCdrom->Add(staticTextCdromPath, 0, wxALL, 5);
 
-	staticTextCdromAPath = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Path"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextCdromAPath->Wrap(-1);
-	flexGridSizerCdrom->Add(staticTextCdromAPath, 0, wxALL, 5);
-
-	textCtrlCdromAPath = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerCdrom->Add(textCtrlCdromAPath, 0, wxALL, 5);
-
-	staticTextCdromB = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("CD-ROM B:"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextCdromB->Wrap(-1);
-	flexGridSizerCdrom->Add(staticTextCdromB, 0, wxALL, 5);
-
-	staticTextCdromBIndex = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Index"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextCdromBIndex->Wrap(-1);
-	flexGridSizerCdrom->Add(staticTextCdromBIndex, 0, wxALL, 5);
-
-	textCtrlCdromBIndex = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(25, -1), wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerCdrom->Add(textCtrlCdromBIndex, 0, wxALL, 5);
-
-	staticTextCdromBInterface = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Interface"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextCdromBInterface->Wrap(-1);
-	flexGridSizerCdrom->Add(staticTextCdromBInterface, 0, wxALL, 5);
-
-	textCtrlCdromBInterface = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(60, -1), wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerCdrom->Add(textCtrlCdromBInterface, 0, wxALL, 5);
-
-	staticTextBCdromPath = new wxStaticText(scrolledWindowStorage, wxID_ANY, _("Path"), wxDefaultPosition, wxDefaultSize, 0);
-	staticTextBCdromPath->Wrap(-1);
-	flexGridSizerCdrom->Add(staticTextBCdromPath, 0, wxALL, 5);
-
-	textCtrlCdromBPath = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
-	flexGridSizerCdrom->Add(textCtrlCdromBPath, 0, wxALL, 5);
+	textCtrlCdromPath = new wxTextCtrl(scrolledWindowStorage, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
+	flexGridSizerCdrom->Add(textCtrlCdromPath, 0, wxALL, 5);
 
 
 	boxSizerCdrom->Add(flexGridSizerCdrom, 0, wxEXPAND, 5);
@@ -379,7 +308,90 @@ WindowFrame::WindowFrame(wxWindow* parent, wxWindowID id, const wxString& title,
 	scrolledWindowStorage->SetSizer(boxSizerStorage);
 	scrolledWindowStorage->Layout();
 	boxSizerStorage->Fit(scrolledWindowStorage);
-	notebook->AddPage(scrolledWindowStorage, _("Storage"), true);
+	notebook->AddPage(scrolledWindowStorage, _("Storage"), false);
+	scrolledWindowDisplay = new wxScrolledWindow(notebook, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxHSCROLL | wxVSCROLL);
+	scrolledWindowDisplay->SetScrollRate(5, 5);
+	wxBoxSizer* boxSizerDisplay;
+	boxSizerDisplay = new wxBoxSizer(wxVERTICAL);
+
+	wxFlexGridSizer* flexGridSizerDisplay;
+	flexGridSizerDisplay = new wxFlexGridSizer(0, 2, 25, 50);
+	flexGridSizerDisplay->AddGrowableCol(1);
+	flexGridSizerDisplay->SetFlexibleDirection(wxBOTH);
+	flexGridSizerDisplay->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
+
+	staticTextDisplayBackend = new wxStaticText(scrolledWindowDisplay, wxID_ANY, _("Backend"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextDisplayBackend->Wrap(-1);
+	flexGridSizerDisplay->Add(staticTextDisplayBackend, 0, wxALL, 5);
+
+	textCtrlDisplayBackend = new wxTextCtrl(scrolledWindowDisplay, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
+	textCtrlDisplayBackend->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(), wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL, false, wxEmptyString));
+
+	flexGridSizerDisplay->Add(textCtrlDisplayBackend, 0, wxALL, 5);
+
+	staticTextDisplayDevice = new wxStaticText(scrolledWindowDisplay, wxID_ANY, _("Device"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextDisplayDevice->Wrap(-1);
+	flexGridSizerDisplay->Add(staticTextDisplayDevice, 0, wxALL, 5);
+
+	textCtrlDisplayDevice = new wxTextCtrl(scrolledWindowDisplay, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
+	textCtrlDisplayDevice->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(), wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL, false, wxEmptyString));
+
+	flexGridSizerDisplay->Add(textCtrlDisplayDevice, 0, wxALL, 5);
+
+
+	boxSizerDisplay->Add(flexGridSizerDisplay, 1, wxALL | wxEXPAND, 40);
+
+
+	scrolledWindowDisplay->SetSizer(boxSizerDisplay);
+	scrolledWindowDisplay->Layout();
+	boxSizerDisplay->Fit(scrolledWindowDisplay);
+	notebook->AddPage(scrolledWindowDisplay, _("Display"), false);
+	scrolledWindowNetwork = new wxScrolledWindow(notebook, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxHSCROLL | wxVSCROLL);
+	scrolledWindowNetwork->SetScrollRate(5, 5);
+	wxBoxSizer* boxSizerNetwork;
+	boxSizerNetwork = new wxBoxSizer(wxVERTICAL);
+
+	wxFlexGridSizer* flexGridSizerNetwork;
+	flexGridSizerNetwork = new wxFlexGridSizer(0, 2, 25, 50);
+	flexGridSizerNetwork->AddGrowableCol(1);
+	flexGridSizerNetwork->SetFlexibleDirection(wxBOTH);
+	flexGridSizerNetwork->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
+
+	staticTextNetworkBackend = new wxStaticText(scrolledWindowNetwork, wxID_ANY, _("Backend"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextNetworkBackend->Wrap(-1);
+	flexGridSizerNetwork->Add(staticTextNetworkBackend, 0, wxALL, 5);
+
+	textCtrlNetworkBackend = new wxTextCtrl(scrolledWindowNetwork, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
+	textCtrlNetworkBackend->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(), wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL, false, wxEmptyString));
+
+	flexGridSizerNetwork->Add(textCtrlNetworkBackend, 0, wxALL, 5);
+
+	staticTextNetworkDevice = new wxStaticText(scrolledWindowNetwork, wxID_ANY, _("Device"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextNetworkDevice->Wrap(-1);
+	flexGridSizerNetwork->Add(staticTextNetworkDevice, 0, wxALL, 5);
+
+	textCtrlNetworkDevice = new wxTextCtrl(scrolledWindowNetwork, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
+	textCtrlNetworkDevice->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(), wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL, false, wxEmptyString));
+
+	flexGridSizerNetwork->Add(textCtrlNetworkDevice, 0, wxALL, 5);
+
+	staticTextMacAddress = new wxStaticText(scrolledWindowNetwork, wxID_ANY, _("MAC Address"), wxDefaultPosition, wxDefaultSize, 0);
+	staticTextMacAddress->Wrap(-1);
+	flexGridSizerNetwork->Add(staticTextMacAddress, 0, wxALL, 5);
+
+	textCtrlMacAddress = new wxTextCtrl(scrolledWindowNetwork, wxID_ANY, wxEmptyString, wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
+	textCtrlMacAddress->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(), wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL, false, wxEmptyString));
+
+	flexGridSizerNetwork->Add(textCtrlMacAddress, 0, wxALL, 5);
+
+
+	boxSizerNetwork->Add(flexGridSizerNetwork, 1, wxALL | wxEXPAND, 40);
+
+
+	scrolledWindowNetwork->SetSizer(boxSizerNetwork);
+	scrolledWindowNetwork->Layout();
+	boxSizerNetwork->Fit(scrolledWindowNetwork);
+	notebook->AddPage(scrolledWindowNetwork, _("Network"), false);
 
 	boxSizerOuter->Add(notebook, 1, wxALL | wxEXPAND, 5);
 
@@ -395,24 +407,28 @@ WindowFrame::WindowFrame(wxWindow* parent, wxWindowID id, const wxString& title,
 	menuFile->Bind(wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler(WindowFrame::OnStart), this, menuItemStart->GetId());
 	menuFile->Bind(wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler(WindowFrame::OnExit), this, menuItemExit->GetId());
 	menuHelp->Bind(wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler(WindowFrame::OnAbout), this, menuItemAbout->GetId());
+
+	qemuVm = new QemuVm();
 }
 
 WindowFrame::~WindowFrame()
 {
+	delete qemuVm;
+	qemuVm = nullptr;
 }
 
-void WindowFrame::LoadVmConfig(wxString configPath)
+void WindowFrame::LoadVmConfig()
 {
-	VmProps props = XmlReadWrite::readVmConfig(configPath);
-	textCtrlName->SetValue(props.name);
-	textCtrlUuid->SetValue(props.uuid);
-	textCtrlArchitecture->SetValue(props.architecture);
-	textCtrlMachine->SetValue(props.machine);
-	textCtrlAccelerator->SetValue(props.accelerator);
-	textCtrlCpuType->SetValue(props.cputype);
-	textCtrlNumCpus->SetValue(props.numcpus);
-	textCtrlNumCores->SetValue(props.numcores);
-	textCtrlRam->SetValue(props.ram);
+	// VmProps props = XmlReadWrite::readVmConfig(configPath);
+	textCtrlName->SetValue(qemuVm->name);
+	textCtrlUuid->SetValue(qemuVm->uuid);
+	textCtrlArchitecture->SetValue(qemuVm->vmSystemProperties.architecture);
+	textCtrlMachine->SetValue(qemuVm->vmSystemProperties.machine);
+	textCtrlAccelerator->SetValue(qemuVm->vmSystemProperties.accelerator);
+	textCtrlCpuType->SetValue(qemuVm->vmSystemProperties.cputype);
+	textCtrlNumCpus->SetValue(qemuVm->vmSystemProperties.numcpus);
+	textCtrlNumCores->SetValue(qemuVm->vmSystemProperties.numcores);
+	textCtrlRam->SetValue(qemuVm->vmSystemProperties.ram);
 	
 	for (wxWindow* win : scrolledWindowStorage->GetChildren())
 	{
@@ -423,42 +439,59 @@ void WindowFrame::LoadVmConfig(wxString configPath)
 		}
 	}
 
-	for (int i = 0; i < props.storageDevices.size(); i++)
+	textCtrlScsiControllerType->SetValue(qemuVm->vmStorageProperties.scsiControllerType);
+	for (const VirtualDrive& drive : qemuVm->vmStorageProperties.virtualDrives)
 	{
-		StorageDeviceProps storagedevice = props.storageDevices.at(i);
-		// wxMessageBox(storagedevice.path);
-		if (storagedevice.media == "nomediatype-floppy")
+		if (drive.driveType.IsSameAs("floppy"))
 		{
-			/*
-			if (textCtrlFloppyAIndex->IsEmpty() && textCtrlFloppyAPath->IsEmpty())
-			{
-				textCtrlFloppyAIndex->SetValue(storagedevice.index);
-				textCtrlFloppyAPath->SetValue(storagedevice.path);
-			}
-			else if (textCtrlFloppyBIndex->IsEmpty() && textCtrlFloppyBPath->IsEmpty())
-			{
-				textCtrlFloppyBIndex->SetValue(storagedevice.index);
-				textCtrlFloppyBPath->SetValue(storagedevice.path);
-			}
-			*/
+			textCtrlFloppyPath->SetValue(drive.path);
 		}
-		else if (storagedevice.media == "cdrom")
+		else if (drive.driveType.IsSameAs("ide-hd") || drive.driveType.IsSameAs("ahci-hd") || drive.driveType.IsSameAs("scsi-hd") || drive.driveType.IsSameAs("nvme-hd"))
 		{
-			if (textCtrlCdromAIndex->IsEmpty() && textCtrlCdromAPath->IsEmpty())
-			{
-				textCtrlCdromAIndex->SetValue(storagedevice.index);
-				textCtrlCdromAInterface->SetValue(storagedevice.driveInterface);
-				textCtrlCdromAPath->SetValue(storagedevice.path);
-			}
-			else if (textCtrlCdromBIndex->IsEmpty() && textCtrlCdromBPath->IsEmpty())
-			{
-				textCtrlCdromBIndex->SetValue(storagedevice.index);
-				textCtrlCdromBInterface->SetValue(storagedevice.driveInterface);
-				textCtrlCdromBPath->SetValue(storagedevice.path);
-			}
+			textCtrlHddDriveType->SetValue(drive.driveType);
+			textCtrlHddBootIndex->SetValue(drive.driveType);
+			textCtrlHddPath->SetValue(drive.path);
+		}
+		else if (drive.driveType.IsSameAs("ide-cd") || drive.driveType.IsSameAs("ahci-cd") || drive.driveType.IsSameAs("scsi-cd"))
+		{
+			textCtrlCdromDriveType->SetValue(drive.driveType);
+			textCtrlCdromBootIndex->SetValue(drive.driveType);
+			textCtrlCdromPath->SetValue(drive.path);
 		}
 	}
 
+	textCtrlDisplayBackend->SetValue(qemuVm->vmDisplayProperties.backend);
+	textCtrlDisplayDevice->SetValue(qemuVm->vmDisplayProperties.device);
+
+	for (const VirtualNic& nic : qemuVm->vmNetworkProperties.virtualNics)
+	{
+		textCtrlNetworkBackend->SetValue(nic.backend);
+		textCtrlNetworkDevice->SetValue(nic.device);
+		textCtrlMacAddress->SetValue(nic.mac);
+	}
+
+	/*
+	for (size_t i = 0; i < qemuVm->vmStorageProperties.virtualDrives.size(); i++)
+	{
+		VirtualDrive drive = qemuVm->vmStorageProperties.virtualDrives.at(i);
+		if (drive.driveType.IsSameAs("floppy"))
+		{
+			textCtrlFloppyPath->SetValue(drive.path);
+		}
+		else if (drive.driveType.IsSameAs("ide-hd") || drive.driveType.IsSameAs("ahci-hd") || drive.driveType.IsSameAs("scsi-hd") || drive.driveType.IsSameAs("nvme-hd"))
+		{
+			textCtrlHddDriveType->SetValue(drive.driveType);
+			textCtrlHddBootIndex->SetValue(drive.driveType);
+			textCtrlHddPath->SetValue(drive.path);
+		}
+		else if (drive.driveType.IsSameAs("ide-cd") || drive.driveType.IsSameAs("ahci-cd") || drive.driveType.IsSameAs("scsi-cd"))
+		{
+			textCtrlCdromDriveType->SetValue(drive.driveType);
+			textCtrlCdromBootIndex->SetValue(drive.driveType);
+			textCtrlCdromPath->SetValue(drive.path);
+		}
+	}
+	*/
 }
 
 void WindowFrame::OnOpen(wxCommandEvent& event)
@@ -477,13 +510,15 @@ void WindowFrame::OnOpen(wxCommandEvent& event)
 		// wxString st = props.name + props.architecture + props.machine + props.cpu + props.cores + props.ram;
 		// wxMessageBox(st);
 		// wxMessageBox(openFileDialog.GetPath());
-		this->LoadVmConfig(openFileDialog.GetPath());
+		qemuVm->LoadVmProperties(openFileDialog.GetPath());
+		this->LoadVmConfig();
 	}
 }
 
 void WindowFrame::OnStart(wxCommandEvent& event)
 {
-	wxExecute(this->LoadArguments());
+	qemuVm->bootVm();
+	// wxExecute(this->LoadArguments());
 }
 
 wxString WindowFrame::LoadArguments()
@@ -506,7 +541,7 @@ wxString WindowFrame::LoadArguments()
 	arguments.Append(" -M " + textCtrlMachine->GetValue());
 	arguments.Append(" -smp cpus=" + textCtrlNumCpus->GetValue() + ",cores=" + textCtrlNumCores->GetValue());
 	arguments.Append(" -m " + textCtrlRam->GetValue());
-
+	/*
 	if (textCtrlFloppyAPath->IsEmpty() == false)
 	{
 		arguments.Append(" -drive if=floppy,file=\"" + textCtrlFloppyAPath->GetValue() + "\"");
@@ -529,7 +564,7 @@ wxString WindowFrame::LoadArguments()
 	{
 		arguments.Append(" -drive format=raw,media=cdrom,if=" + textCtrlCdromBInterface->GetValue() + ",file=\"" + textCtrlCdromBPath->GetValue() + "\",index=" + textCtrlCdromBIndex->GetValue());
 	}
-
+	*/
 	return arguments;
 }
 

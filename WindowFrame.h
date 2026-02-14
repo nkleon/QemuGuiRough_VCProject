@@ -27,6 +27,8 @@
 #include <wx/notebook.h>
 #include <wx/frame.h>
 
+#include "QemuVm.h"
+
 ///////////////////////////////////////////////////////////////////////////
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -63,50 +65,38 @@ protected:
 	wxStaticText* staticTextRam;
 	wxTextCtrl* textCtrlRam;
 	wxScrolledWindow* scrolledWindowStorage;
+	wxStaticText* staticTextScsiController;
+	wxStaticText* staticTextScsiControllerType;
+	wxTextCtrl* textCtrlScsiControllerType;
 	wxStaticText* staticTextFloppy;
-	wxStaticText* staticTextFloppyA;
-	wxStaticText* staticTextFloppyAPath;
-	wxTextCtrl* textCtrlFloppyAPath;
-	wxStaticText* staticTextFloppyB;
-	wxStaticText* staticTextFloppyBPath;
-	wxTextCtrl* textCtrlFloppyBPath;
+	wxStaticText* staticTextFloppyPath;
+	wxTextCtrl* textCtrlFloppyPath;
 	wxStaticText* staticTextHdd;
-	wxStaticText* staticTextHddA;
-	wxStaticText* staticTextHddAIndex;
-	wxTextCtrl* textCtrlHddAIndex;
-	wxStaticText* staticTextHddAInterface;
-	wxTextCtrl* textCtrlHddAInterface;
-	wxStaticText* staticTextHddAPath;
-	wxTextCtrl* textCtrlHddAPath;
-	wxStaticText* staticTextHddB;
-	wxStaticText* staticTextHddBIndex;
-	wxTextCtrl* textCtrlHddBIndex;
-	wxStaticText* staticTextHddBInterface;
-	wxTextCtrl* textCtrlHddBInterface;
-	wxStaticText* staticTextBHddPath;
-	wxTextCtrl* textCtrlHddBPath;
-	wxStaticText* staticTextHddC;
-	wxStaticText* staticTextHddCIndex;
-	wxTextCtrl* textCtrlHddCIndex;
-	wxStaticText* staticTextHddCInterface;
-	wxTextCtrl* textCtrlHddCInterface;
-	wxStaticText* staticTextHddCPath;
-	wxTextCtrl* textCtrlHddCPath;
+	wxStaticText* staticTextHddBootIndex;
+	wxTextCtrl* textCtrlHddBootIndex;
+	wxStaticText* staticTextHddDriveType;
+	wxTextCtrl* textCtrlHddDriveType;
+	wxStaticText* staticTextHddPath;
+	wxTextCtrl* textCtrlHddPath;
 	wxStaticText* staticTextCdrom;
-	wxStaticText* staticTextCdromA;
-	wxStaticText* staticTextCdromAIndex;
-	wxTextCtrl* textCtrlCdromAIndex;
-	wxStaticText* staticTextCdromAInterface;
-	wxTextCtrl* textCtrlCdromAInterface;
-	wxStaticText* staticTextCdromAPath;
-	wxTextCtrl* textCtrlCdromAPath;
-	wxStaticText* staticTextCdromB;
-	wxStaticText* staticTextCdromBIndex;
-	wxTextCtrl* textCtrlCdromBIndex;
-	wxStaticText* staticTextCdromBInterface;
-	wxTextCtrl* textCtrlCdromBInterface;
-	wxStaticText* staticTextBCdromPath;
-	wxTextCtrl* textCtrlCdromBPath;
+	wxStaticText* staticTextCdromBootIndex;
+	wxTextCtrl* textCtrlCdromBootIndex;
+	wxStaticText* staticTextCdromDriveType;
+	wxTextCtrl* textCtrlCdromDriveType;
+	wxStaticText* staticTextCdromPath;
+	wxTextCtrl* textCtrlCdromPath;
+	wxScrolledWindow* scrolledWindowDisplay;
+	wxStaticText* staticTextDisplayBackend;
+	wxTextCtrl* textCtrlDisplayBackend;
+	wxStaticText* staticTextDisplayDevice;
+	wxTextCtrl* textCtrlDisplayDevice;
+	wxScrolledWindow* scrolledWindowNetwork;
+	wxStaticText* staticTextNetworkBackend;
+	wxTextCtrl* textCtrlNetworkBackend;
+	wxStaticText* staticTextNetworkDevice;
+	wxTextCtrl* textCtrlNetworkDevice;
+	wxStaticText* staticTextMacAddress;
+	wxTextCtrl* textCtrlMacAddress;
 
 	// Virtual event handlers, override them in your derived class
 	virtual void OnOpen(wxCommandEvent& event);
@@ -114,8 +104,12 @@ protected:
 	virtual void OnExit(wxCommandEvent& event);
 	virtual void OnAbout(wxCommandEvent& event);
 
+	// Other attributes
+	// VirtualMachineStruct* virtualMachine;
+	QemuVm* qemuVm;
+	
 	// Other functions
-	void LoadVmConfig(wxString configPath);
+	void LoadVmConfig();
 	wxString LoadArguments();
 
 

@@ -135,15 +135,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="ArgumentsBuilder.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="XmlReadWrite.cpp" />
-    <ClCompile Include="VmProps.h" />
+    <ClCompile Include="QemuVm.cpp" />
     <ClCompile Include="WindowFrame.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="ArgumentsBuilder.h" />
-    <ClInclude Include="XmlReadWrite.h" />
+    <ClInclude Include="QemuVm.h" />
+    <ClInclude Include="TypeDefinitions.h" />
     <ClInclude Include="WindowFrame.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

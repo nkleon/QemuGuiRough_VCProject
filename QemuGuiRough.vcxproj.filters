@@ -21,13 +21,7 @@
     <ClCompile Include="WindowFrame.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="XmlReadWrite.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="VmProps.h">
-      <Filter>Header Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ArgumentsBuilder.cpp">
+    <ClCompile Include="QemuVm.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -35,10 +29,10 @@
     <ClInclude Include="WindowFrame.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="XmlReadWrite.h">
+    <ClInclude Include="QemuVm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="ArgumentsBuilder.h">
+    <ClInclude Include="TypeDefinitions.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
